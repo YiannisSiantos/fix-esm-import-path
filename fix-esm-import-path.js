@@ -131,7 +131,7 @@ function resolveImportName({ srcFile, name }) {
 }
 
 let js_ext_list = ['.js', '.jsx']
-let ts_ext_list = ['.ts', '.tsx']
+let ts_ext_list = ['.ts', '.tsx', '.d.ts']
 let ext_list = [...js_ext_list, ...ts_ext_list]
 
 function scanImport({ srcFile, importCode, name }) {
@@ -214,7 +214,7 @@ function resolveImportFile(file) {
     }
   }
 
-  for (let indexFile of ['index.js', 'index.jsx', 'index.ts', 'index.tsx']) {
+  for (let indexFile of ['index.js', 'index.jsx', 'index.ts', 'index.tsx', 'index.d.ts']) {
     indexFile = path.join(file, indexFile)
     if (isFileExists(indexFile)) {
       return indexFile
