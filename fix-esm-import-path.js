@@ -214,7 +214,7 @@ function resolveImportFile(file) {
     }
   }
 
-  for (let indexFile of ['index.js', 'index.jsx', 'index.ts', 'index.tsx', 'index.d.ts']) {
+  for (let indexFile of ext_list.map(ext => `index${ext}`)) {
     indexFile = path.join(file, indexFile)
     if (isFileExists(indexFile)) {
       return indexFile
